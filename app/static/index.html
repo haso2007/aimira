@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aimira 智能镜</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <main class="layout">
+      <section class="video-panel">
+        <header class="topbar">
+          <h1>Aimira 智能镜</h1>
+          <div class="status-row">
+            <span class="chip" id="state-chip">state: idle</span>
+            <span class="chip" id="network-chip">network: -</span>
+            <span class="chip" id="cloud-chip">cloud: -</span>
+          </div>
+        </header>
+        <div class="video-wrap">
+          <img id="mirror-video" src="/video/stream" alt="mirror" />
+          <div class="video-overlay">
+            <div class="score">
+              <span>光线</span>
+              <strong id="lighting-score">0.00</strong>
+            </div>
+            <div class="score">
+              <span>姿态</span>
+              <strong id="pose-score">0.00</strong>
+            </div>
+            <div class="score">
+              <span>可信度</span>
+              <strong id="confidence-score">0.00</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="assistant-panel">
+        <section class="metric-grid">
+          <div class="metric-card">
+            <label>底妆均匀度</label>
+            <progress id="base-bar" value="0" max="1"></progress>
+          </div>
+          <div class="metric-card">
+            <label>眉形对称度</label>
+            <progress id="brow-bar" value="0" max="1"></progress>
+          </div>
+          <div class="metric-card">
+            <label>唇线控制</label>
+            <progress id="lip-bar" value="0" max="1"></progress>
+          </div>
+        </section>
+
+        <section class="advice-section">
+          <h2>实时建议</h2>
+          <div id="advice-list" class="advice-list"></div>
+        </section>
+
+        <section class="chat-section">
+          <h2>语音对话</h2>
+          <button id="hold-to-talk" class="talk-btn">按住说话</button>
+          <div class="debug-row">
+            <input id="text-input" type="text" placeholder="调试输入：直接发文字" />
+            <button id="text-send">发送</button>
+          </div>
+          <p id="transcript-line">你：-</p>
+          <p id="reply-line">镜子：-</p>
+          <p id="latency-line">延迟：-</p>
+          <p class="disclaimer" id="disclaimer">
+            提示：本产品仅提供化妆辅助建议，不提供医疗诊断。
+          </p>
+        </section>
+      </aside>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
